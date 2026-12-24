@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fair enough</title>
+<meta name="claude:search" content="A free tool that splits belongings, rent or chores so nobody feels cheated. Each person rates things in private on one shared device or by code, then the page finds a provably fair split and shows each person why. Bright marigold page with a cut pie, in many languages. Also: fair division calculator, rent splitter, estate and inheritance divider, chore divider, envy-free, Spliddit alternative.">
+<meta name="description" content="Split belongings, rent or chores so nobody feels cheated. Free, private, no account.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b8622a'/%3E%3Cpath d='M16 16V4a12 12 0 0 1 10.4 18z' fill='%23c4213a'/%3E%3Cpath d='M16 16l10.4 6A12 12 0 0 1 5.6 22z' fill='%233b3fa0'/%3E%3Cpath d='M16 16L5.6 22A12 12 0 0 1 16 4z' fill='%23f7e3b4'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--sun:#ffc72e;--ink:#2a1030;--soft:#5d4257;--white:#fffdf7;--red:#c4213a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sun);color:var(--ink);font:18px/1.5 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Nunito","Segoe UI",system-ui,"Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans Bengali",sans-serif;overflow-x:clip;overflow-wrap:break-word}
+header,#app,footer{padding-inline:max(5vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+#home{font-weight:800;font-size:21px;background:none;padding:6px 0;color:inherit;min-height:44px}
+h1{font-size:clamp(33px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin:0;text-wrap:balance;outline:none}
+:lang(ar) h1,:lang(hi) h1,:lang(bn) h1{line-height:1.35;letter-spacing:0}
+h2{font-size:25px;line-height:1.2;font-weight:800;margin:0}h3{font-size:20px;line-height:1.25;margin:0}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:50px;padding:10px 22px;font-weight:700;background:var(--white);text-align:start}
+button:hover{background:#fff1c4}button:active{transform:translateY(1px)}
+button.go{background:var(--ink);color:#fff}button.go:hover{background:#4a2352}button:disabled{opacity:.45;cursor:default}
+button.txt{background:none;padding-inline:4px;text-decoration:underline;text-underline-offset:4px;font-weight:600}button.txt:hover{text-decoration-thickness:3px}
+h1:focus-visible{outline:none!important}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+input,select,textarea{min-height:50px;border:2px solid var(--ink);border-radius:12px;background:var(--white);padding:8px 14px;width:100%}
+select{width:auto;max-width:48vw;min-height:44px;padding-block:4px}textarea{font-size:16px;line-height:1.4;resize:vertical}
+::placeholder{color:#7d6a78;opacity:1}
+[hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app{min-height:78svh;padding-block:clamp(14px,3vw,40px) 72px}
+.col{max-width:680px;margin:auto;display:grid;gap:24px}
+.hero{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center}
+.hero>div{display:grid;gap:22px}.hero svg{width:100%;height:auto;display:block;overflow:visible}
+.pick{display:grid;gap:10px}.pick button{display:grid;padding:14px 22px}.pick b{font-size:23px;line-height:1.2}.pick span{font-weight:500;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.list{display:grid;gap:10px}.list>div{display:flex;gap:8px}.list input{flex:1}
+.x{flex:none;width:50px;padding:0;text-align:center;font-size:22px;background:none}
+.sheet{background:var(--white);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:16px}
+.who{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:1px solid #2a103026}.who:last-child{border:0}
+.who b{font-size:21px;flex:1 1 7em}.who button{background:var(--sun)}.who button:hover{background:#ffd866}.who button.txt{background:none}
+.ok{color:#17663f;font-weight:700}.err{color:#a30f28;font-weight:700}#app>.col>.err{color:#8a0a20}
+.rate{display:grid;gap:4px;padding-block:14px;border-bottom:1px solid #2a103026}.rate:last-of-type{border:0}.rate b{font-size:20px}
+.rate output{color:var(--soft)}input[type=range]{appearance:none;border:0;padding:0;height:46px;min-height:46px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0/calc(var(--v)*100%) #eadfd0}
+[dir=rtl] input[type=range]::-webkit-slider-runnable-track{background-position:100%}
+input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:#eadfd0}input[type=range]::-moz-range-progress{height:12px;border-radius:9px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
+.money{display:flex;align-items:center;gap:14px}.money b{flex:1}.money input{width:9em}
+.res{max-width:1100px;margin:auto;display:grid;gap:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{border-radius:20px;padding:22px;color:#fff;display:grid;gap:10px;align-content:start;min-height:180px}.card h2{font-size:28px}.card ul{margin:0;padding:0;list-style:none;font-size:19px;display:grid;gap:4px}.card .big{font-size:30px;font-weight:800;line-height:1.1}
+.bar{display:grid;gap:4px}.bar i{display:block;height:26px;border-radius:8px;min-width:4px}.bar small{color:var(--soft);font-size:16px}.bar div{display:flex;justify-content:space-between;gap:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:end;padding:9px 0 9px 8px;border-bottom:1px solid #2a103026}th:first-child,td:first-child{text-align:start}th{font-size:15px;color:var(--soft);font-weight:600}tr.me td{font-weight:800}
+footer{background:var(--red);color:#fff;padding-block:clamp(40px,6vw,72px)}
+footer>div{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 5vw}footer section{display:grid;gap:12px;align-content:start}footer :focus-visible{outline-color:#fff}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pie{max-width:340px;margin:auto;order:-1;width:74%}footer>div{grid-template-columns:minmax(0,1fr)}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<header><button id="home"></button><label><span class="vh" id="langLabel">Language</span><select id="lang"></select></label></header>
+<main id="app"></main>
+<footer><div id="about"></div></footer>
+<noscript>This page does its arithmetic on your own device, so it needs JavaScript.</noscript>
+
+<script id="langs" type="application/json">/*LANGS*/</script>
+<script id="core">
+/*CORE*/</script>
+<script>
+{
+const $ = id => document.getElementById(id), L = JSON.parse($('langs').textContent), KEY = 'fair-enough';
+const LINK = location.protocol === 'https:' && !/claude/.test(location.hostname) ? location.origin + location.pathname : 'https://eakbulut.github.io/fair-enough/';   // goes into invitations
+const NAMES = {en:'English',es:'Español',fr:'Français',pt:'Português',de:'Deutsch',tr:'Türkçe',ru:'Русский',ar:'العربية',hi:'हिन्दी',bn:'বাংলা',id:'Bahasa Indonesia',sw:'Kiswahili',zh:'简体中文'};
+const COLORS = ['#c4213a','#2b4bb3','#17663f','#7a2a86','#a8430a','#0b6b78','#6b4a12','#444054'];
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+let lang = store.get(KEY + '-lang') || (navigator.languages || []).map(l => l.slice(0, 2).toLowerCase()).find(l => L[l]) || 'en'; if (!L[lang]) lang = 'en';
+const t = (k, o = {}) => L[lang][k].replace(/\{(\w+)\}/g, (_, n) => o[n]);
+const num = (n, o) => new Intl.NumberFormat(lang, {maximumFractionDigits: 2, ...o}).format(n), pct = n => num(n, {style: 'percent', maximumFractionDigits: 0});
+const listOf = a => { try { return new Intl.ListFormat(lang).format(a); } catch { return a.join(', '); } };
+
+/* Everything typed by people goes in as text, never as markup. */
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) if (v !== undefined && v !== null) k.startsWith('on') ? e[k] = v : k === 'style' ? e.style.cssText = v : k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v);
+  e.append(...kids.flat(9).filter(k => k !== null && k !== undefined && k !== false)); return e;
+}
+const btn = (text, onclick, className = '', extra) => el('button', {type: 'button', onclick, className, ...extra}, text);
+const fresh = kind => ({kind, id: Math.random().toString(36).slice(2, 10), people: ['', ''], items: kind === 'rent' ? ['', ''] : ['', '', ''], total: '', votes: []});
+let S = store.get(KEY); if (!S || !S.kind || !Array.isArray(S.people) || !Array.isArray(S.votes)) S = null;
+let view = ['home'];
+const save = () => { if (S && !S.demo) store.set(KEY, S); };
+const started = () => S && !S.demo && S.set;
+const ready = () => S.people.every((_, p) => S.votes[p]);
+
+function go(...v) { view = v; render(); const h = $('app').querySelector('h1'); if (h && v[0] !== 'home') h.focus({preventScroll: true}); scrollTo(0, 0); }
+function render() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = $('home').textContent = t('name'); $('langLabel').textContent = t('language');
+  $('app').replaceChildren(VIEWS[view[0]](...view.slice(1)));
+  const part = (h, ...p) => el('section', {}, el('h2', {}, t(h)), p.map(k => el('p', {}, t(k))));
+  $('about').replaceChildren(part('how', 'how_goods', 'how_rent', 'how_chores'), el('div', {style: 'display:grid;gap:32px;align-content:start'}, part('limits', 'limits_t'), part('privacy', 'privacy_t'), el('p', {}, t('thanks')), lang !== 'en' && el('p', {}, t('tr_note'))));
+}
+const title = text => el('h1', {tabIndex: -1}, text);
+
+/* ---- the pie ---- */
+function pie() {
+  const P = (a, r) => { const q = (a - 90) * Math.PI / 180; return [(250 + r * Math.cos(q)).toFixed(1), (250 + r * Math.sin(q)).toFixed(1)]; };
+  const cut = [[4, 104, '#c4213a', '#8d1227'], [104, 176, '#f5dfa6', '#dcb866'], [176, 262, '#3b3fa0', '#272a74'], [262, 312, '#8fae3e', '#6b8729'], [312, 364, '#e8813a', '#bd5e1d']];
+  let s = '<ellipse cx="262" cy="272" rx="236" ry="232" fill="#d99a08"/><circle cx="250" cy="250" r="236" fill="#fffdf7"/><circle cx="250" cy="250" r="236" fill="none" stroke="#2b4bb3" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" transform="rotate(3 250 250)"/><circle cx="256" cy="258" r="203" fill="#e4d8c4"/>';
+  cut.forEach(([a, b, fill, dark], n) => {
+    const m = (a + b) / 2, out = n ? 5 : 44, q = (m - 90) * Math.PI / 180, big = b - a > 180 ? 1 : 0, path = r => `M250 250L${P(a, r)}A${r} ${r} 0 ${big} 1 ${P(b, r)}Z`;
+    s += `<g transform="translate(${(Math.cos(q) * out).toFixed(1)} ${(Math.sin(q) * out).toFixed(1)})"><path d="${path(196)}" fill="#8f4517" transform="translate(5 9)"/><path d="${path(194)}" fill="#c9782f"/>`;
+    for (let k = a + 5; k < b - 2; k += 9.4) { const [x, y] = P(k, 186); s += `<ellipse cx="${x}" cy="${y}" rx="17" ry="13" transform="rotate(${k} ${x} ${y})" fill="#dd9446"/><ellipse cx="${P(k - 1, 190)[0]}" cy="${P(k - 1, 190)[1]}" rx="8" ry="4" transform="rotate(${k} ${P(k - 1, 190)[0]} ${P(k - 1, 190)[1]})" fill="#f2bd74"/>`; }
+    s += `<path d="${path(168)}" fill="${dark}"/><path d="${path(163)}" fill="${fill}"/>`;
+    for (let r = 48; r < 158; r += 27) for (let k = a + 720 / r; k < b - 560 / r; k += 1500 / r) { const [x, y] = P(k + (r % 2) * 3, r); s += `<circle cx="${x}" cy="${y}" r="9.5" fill="${dark}" opacity=".55"/><circle cx="${x - 2}" cy="${y - 3}" r="3" fill="#fff" opacity=".65"/>`; }
+    s += '</g>';
+  });
+  const e = el('div', {className: 'pie'}); e.innerHTML = `<svg viewBox="0 0 540 510" aria-hidden="true">${s}</svg>`; return e;   // fixed drawing, no outside text
+}
+
+const VIEWS = {
+  home: () => el('div', {className: 'hero'}, el('div', {},
+    title(t('tag')), el('p', {}, t('intro')),
+    started() && btn(t('resume'), () => go('hub'), 'go', {style: 'justify-self:start'}),
+    el('div', {className: 'pick'}, ['goods', 'rent', 'chores'].map(k => btn([el('b', {}, t(k)), el('span', {}, t(k + '_d'))], () => go('setup', fresh(k))))),
+    btn(t('have_code'), () => go('code'), 'txt', {style: 'justify-self:start'})), pie()),
+
+  setup(d, editing) {
+    const k = d.kind, err = el('p', {className: 'err', role: 'alert'});
+    const list = (arr, ph, addText, max, label) => {
+      const box = el('div', {className: 'list'});
+      const draw = focus => {
+        box.replaceChildren(...arr.map((v, i) => el('div', {}, el('input', {value: v, maxLength: label === 'p' ? 40 : 80, placeholder: i ? '' : ph, ariaLabel: `${label === 'p' ? t('person_ph') : t('what_' + k)} ${num(i + 1)}`, autocomplete: 'off', enterKeyHint: 'next', oninput: e => { arr[i] = e.target.value; },
+          onkeydown: e => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); if (i + 1 < arr.length) box.children[i + 1].firstChild.focus(); else if (arr.length < max) { arr.push(''); draw(arr.length - 1); } } }),
+          arr.length > 1 && btn('×', () => { arr.splice(i, 1); draw(Math.max(0, i - 1)); }, 'x', {ariaLabel: t('remove', {x: v || num(i + 1)})}))),
+          arr.length < max ? btn('+ ' + t(addText), () => { arr.push(''); draw(arr.length - 1); }, 'txt', {style: 'justify-self:start'}) : '');
+        if (focus !== undefined) box.children[focus].firstChild.focus();
+      }; draw(); return box;
+    };
+    const total = k === 'rent' && el('input', {id: 'total', type: 'number', inputMode: 'decimal', min: 1, step: 'any', value: d.total, style: 'max-width:12em', oninput: e => { d.total = e.target.value; }});
+    const next = () => {
+      const people = d.people.map(s => s.trim()).filter(Boolean), items = d.items.map(s => s.trim()).filter(Boolean), twice = a => new Set(a.map(s => s.toLocaleLowerCase(lang))).size < a.length;
+      const bad = people.length < 2 || twice(people) ? 'need_people' : !items.length ? 'need_items' : twice(items) ? 'need_unique' : k === 'rent' && items.length !== people.length ? 'need_rooms' : k === 'rent' && !(+d.total > 0 && +d.total < 1e12) ? 'need_rent' : '';
+      if (bad) { err.textContent = t(bad); return; }
+      const n = {...d, people, items, total: k === 'rent' ? +d.total : '', set: true}, sig = x => JSON.stringify([x.kind, x.people, x.items, x.total]);
+      if (editing && sig(n) !== sig(S)) { n.votes = []; n.id = fresh(k).id; } delete n.demo; S = n; save(); go('hub');
+    };
+    return el('div', {className: 'col'}, title(t(k)),
+      el('section', {className: 'sheet'}, el('h2', {}, t(k === 'rent' ? 'who_rent' : 'who')), list(d.people, t('person_ph'), 'add_person', 8, 'p')),
+      el('section', {className: 'sheet'}, el('h2', {}, t('what_' + k)), list(d.items, t('ph_' + k), 'add_item', k === 'rent' ? 8 : 60, 'i')),
+      total && el('section', {className: 'sheet'}, el('label', {htmlFor: 'total'}, el('h2', {}, t('total_rent'))), total),
+      editing && S.votes.some(Boolean) && el('p', {}, t('edit_warn')), err,
+      el('div', {className: 'row'}, btn(t('next'), next, 'go'), btn(t('back'), () => go(editing ? 'hub' : 'home')), !editing && btn(t('example'), () => example(k), 'txt')));
+  },
+
+  hub(msg) {
+    const note = el('p', {role: 'status', className: 'ok'}, msg || ''), box = el('textarea', {id: 'paste', rows: 2}), missing = S.people.filter((_, p) => !S.votes[p]);
+    const use = () => {
+      const o = unpack(box.value); if (!goodAnswer(o, {...S, people: S.people})) { note.className = 'err'; note.textContent = t('bad_code'); return; }
+      S.votes[o.w] = o.v; save(); go('hub', t('code_ok', {name: S.people[o.w]}));
+    };
+    return el('div', {className: 'col'}, title(t('hub_title')), el('p', {}, t('hub_text')),
+      el('section', {className: 'sheet', style: 'gap:0'}, S.people.map((name, p) => el('div', {className: 'who'}, el('b', {}, name),
+        S.votes[p] ? [el('span', {className: 'ok'}, '✓ ' + t('answered')), btn(t('change'), () => go('pass', p, 'rate'), 'txt')] : [btn(t('answer_here'), () => go('pass', p, 'rate')), btn(t('send_code'), () => go('send', p), 'txt')]))),
+      note, missing.length ? el('p', {}, t('waiting', {names: listOf(missing)})) : null,
+      el('div', {className: 'row'}, btn(t('see'), () => go('result'), 'go', {disabled: !ready()}), btn(t('edit'), () => go('setup', JSON.parse(JSON.stringify(S)), true), 'txt')),
+      missing.length ? el('section', {className: 'sheet'}, el('label', {htmlFor: 'paste'}, el('h3', {}, t('paste_label'))), box, el('div', {}, btn(t('use_code'), use, 'go'))) : null, eraser());
+  },
+
+  pass: (p, then) => el('div', {className: 'col', style: 'min-height:55svh;align-content:center'}, title(t('pass', {name: S.people[p]})), el('p', {}, t(then === 'eyes' ? 'eyes_pass' : 'pass_t', {name: S.people[p]})),
+    el('div', {className: 'row'}, btn(t('im', {name: S.people[p]}), () => go(then, p), 'go'), btn(t('back'), () => go(then === 'eyes' ? 'result' : 'hub'), 'txt'))),
+
+  rate: p => rater(S, p, S.votes[p], v => { S.votes[p] = v; save(); go('hub'); }),
+
+  send: p => message(t('code_title', {name: S.people[p]}), t('code_t'), t('invite_msg', {name: S.people[p]}) + '\n' + LINK + '\n\n' + pack({k: S.kind, id: S.id, p: S.people, i: S.items, w: p, ...(S.kind === 'rent' && {r: S.total})}), 'hub'),
+
+  code() {
+    const box = el('textarea', {id: 'paste', rows: 5}), err = el('p', {className: 'err', role: 'alert'});
+    return el('div', {className: 'col'}, title(t('have_code')), el('section', {className: 'sheet'}, el('label', {htmlFor: 'paste', className: 'vh'}, t('have_code')), box, err,
+      el('div', {className: 'row'}, btn(t('use_code'), () => {
+        const o = unpack(box.value);
+        if (goodInvite(o)) { const G = {kind: o.k, id: o.id, people: o.p, items: o.i, total: o.r}; go('guest', G, o.w); }
+        else if (S && goodAnswer(o, S)) { S.votes[o.w] = o.v; save(); go('hub', t('code_ok', {name: S.people[o.w]})); }
+        else err.textContent = t('bad_code');
+      }, 'go'), btn(t('back'), () => go('home'), 'txt'))));
+  },
+  guest: (G, p) => rater(G, p, null, v => go('reply', G, p, v)),
+  reply: (G, p, v) => message(t('reply_title'), t('reply_t'), t('reply_msg', {name: G.people[p]}) + '\n\n' + pack({a: 1, id: G.id, w: p, v}), 'home'),
+
+  result() {
+    const R = solve(), copyBtn = btn(t('copy_result'), () => copy(R.shares.map((s, p) => `${S.people[p]}: ${s.length ? listOf(s.map(i => S.items[i])) : t('nothing')}${R.price ? ' (' + t('per_month', {n: num(R.price[s[0]])}) + ')' : ''}`).join('\n'), copyBtn));
+    return el('div', {className: 'res'}, title(t('res_title')),
+      el('div', {className: 'cards'}, R.shares.map((s, p) => el('section', {className: 'card', style: 'background:' + COLORS[p]}, el('h2', {}, S.people[p]),
+        s.length ? el('ul', {}, s.map(i => el('li', {}, S.items[i]))) : el('p', {}, t('nothing')), R.price && el('p', {className: 'big'}, t('per_month', {n: num(R.price[s[0]])}))))),
+      R.price && R.price.some(x => x < 0) && el('p', {}, t('negative')),
+      R.unwanted.length ? el('p', {}, el('b', {}, t('unwanted') + ': '), listOf(R.unwanted.map(i => S.items[i]))) : null,
+      el('section', {className: 'sheet'}, el('h2', {}, t('eyes_title')), el('p', {}, t('eyes_t')), el('div', {className: 'row'}, S.people.map((name, p) => btn(t('eyes_btn', {name}), () => S.demo ? go('eyes', p) : go('pass', p, 'eyes'), '', {style: `background:${COLORS[p]};color:#fff`})))),
+      el('p', {}, t('same')), el('div', {className: 'row'}, copyBtn, S.demo ? btn(t('back'), () => { const k = S.kind; S = store.get(KEY); go('setup', fresh(k)); }, 'txt') : btn(t('back'), () => go('hub'), 'txt')), S.demo ? null : eraser());
+  },
+
+  eyes(p) {
+    const R = solve(), mine = S.votes[p], order = [p, ...[...S.people.keys()].filter(q => q !== p)], back = btn(t('save'), () => go('result'), 'go', {style: 'justify-self:start'});
+    if (R.price) {
+      const v = level(S.votes, S.total)[p];
+      return el('div', {className: 'col'}, title(t('eyes_btn', {name: S.people[p]})), el('p', {}, t('no_envy_rent')), el('section', {className: 'sheet'}, el('table', {}, el('thead', {}, el('tr', {}, ['room', 'worth', 'price', 'left_over'].map(k => el('th', {scope: 'col'}, t(k))))),
+        el('tbody', {}, order.map(q => R.shares[q][0]).map((r, i) => el('tr', {className: i ? '' : 'me'}, el('td', {}, (i ? '' : '★ ') + S.items[r]), [v[r], R.price[r], v[r] - R.price[r]].map(x => el('td', {}, num(x, {maximumFractionDigits: R.unit === 1 ? 0 : 2})))))))), back);
+    }
+    const c = R.check[p], chores = S.kind === 'chores', all = sum(mine) || 1;
+    return el('div', {className: 'col'}, title(t('eyes_btn', {name: S.people[p]})),
+      el('p', {}, c.who < 0 ? t('no_envy_' + S.kind) : t('envy_' + S.kind, {name: S.people[c.who], item: S.items[R.used[c.item]]})),
+      el('section', {className: 'sheet'}, order.map(q => { const w = sum(R.shares[q].map(i => mine[i])) / all; return el('div', {className: 'bar'}, el('div', {}, el('b', {}, q === p ? t('your_share') : t('their_share', {name: S.people[q]})), el('b', {}, pct(w))), el('i', {style: `width:${w * 100}%;background:${COLORS[q]}`}), el('small', {}, R.shares[q].length ? listOf(R.shares[q].map(i => S.items[i])) : t('nothing'))); })), back);
+  },
+};
+
+function solve() {
+  const n = S.people.length;
+  if (S.kind === 'rent') { const r = rent(S.votes, S.total); return {shares: r.room.map(x => [x]), price: r.price, unit: r.unit, unwanted: []}; }
+  const chores = S.kind === 'chores', ids = [...S.items.keys()], used = ids.filter(i => chores || S.votes.some(v => v[i] > 0)), v = S.votes.map(r => used.map(i => r[i]));
+  const alloc = used.length ? split(v, chores).alloc : [], shares = Array.from({length: n}, (_, p) => used.filter((_, j) => alloc[j] === p));
+  return {shares, used, unwanted: ids.filter(i => !used.includes(i)), check: check(v, alloc, chores)};
+}
+
+function rater(X, p, old, done) {
+  const name = X.people[p], k = X.kind, col = el('div', {className: 'col'}, title(t('rate_' + k, {name})), el('p', {}, t(`rate_${k}_t`)));
+  if (k === 'rent') {
+    const even = +(X.total / X.items.length).toFixed(2), v = old ? [...old] : X.items.map(() => even), err = el('p', {className: 'err', role: 'alert'});
+    col.append(el('section', {className: 'sheet'}, X.items.map((it, i) => el('label', {className: 'money'}, el('b', {}, it), el('input', {type: 'number', inputMode: 'decimal', min: 0, step: 'any', value: v[i], oninput: e => { v[i] = e.target.value === '' ? NaN : +e.target.value; }})))), err,
+      el('div', {}, btn(t('save'), () => v.every(x => x >= 0 && x < 1e12) ? done(v) : err.textContent = t('need_rent'), 'go'))); return col;
+  }
+  const chores = k === 'chores', lo = chores ? 1 : 0, v = old ? [...old] : X.items.map(() => 5);
+  const word = x => t(chores ? x < 4 ? 'c1' : x < 7 ? 'c2' : x < 10 ? 'c3' : 'c4' : x < 1 ? 'g0' : x < 4 ? 'g1' : x < 7 ? 'g2' : x < 10 ? 'g3' : 'g4');
+  col.append(el('section', {className: 'sheet', style: 'gap:0'}, X.items.map((it, i) => {
+    const out = el('output', {}), r = el('input', {type: 'range', min: lo, max: 10, step: 1, value: v[i], ariaLabel: it});
+    const show = () => { v[i] = +r.value; out.textContent = `${num(v[i])} · ${word(v[i])}`; r.setAttribute('aria-valuetext', out.textContent); r.style.setProperty('--v', (v[i] - lo) / (10 - lo)); }; r.oninput = show; show();
+    return el('div', {className: 'rate'}, el('b', {}, it), r, out);
+  })), el('div', {}, btn(t('save'), () => done(v), 'go'))); return col;
+}
+
+function message(head, text, body, back) {
+  const box = el('textarea', {readOnly: true, rows: 7, value: body, ariaLabel: head, dir: 'auto', onclick: e => e.target.select()}), b = btn(t('copy'), () => copy(body, b, box), 'go');
+  return el('div', {className: 'col'}, title(head), el('p', {}, text), el('section', {className: 'sheet'}, box, el('div', {className: 'row'}, b, btn(t('back'), () => go(back), 'txt'))));
+}
+async function copy(text, b, box) {
+  const was = b.textContent; let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch { if (!box) { box = el('textarea', {value: text, rows: 5, readOnly: true}); b.parentNode.before(box); } box.focus(); box.select(); ok = document.execCommand('copy'); }
+  if (ok) { b.textContent = '✓ ' + t('copied'); setTimeout(() => { b.textContent = was; }, 1800); }
+}
+function eraser() {
+  const box = el('div', {className: 'row'}), idle = () => box.replaceChildren(btn(t('restart'), () => { box.replaceChildren(el('b', {style: 'flex:1 1 100%'}, t('restart_q')), btn(t('yes_erase'), () => { S = null; store.set(KEY, null); go('home'); }, 'go'), btn(t('no_keep'), idle)); box.children[2].focus(); }, 'txt'));
+  idle(); return box;
+}
+function example(kind) {
+  const parts = k => t(k).split('|');
+  S = {...fresh(kind), demo: true, set: true, people: parts('ex_people'), items: parts('ex_' + kind), total: kind === 'rent' ? 1800 : '', votes: {
+    goods: [[10, 2, 9, 3, 8, 0], [4, 9, 3, 6, 7, 2], [6, 1, 2, 8, 9, 7]], rent: [[780, 540, 480], [700, 650, 450], [660, 590, 550]], chores: [[2, 9, 5, 4, 6, 3], [8, 4, 6, 3, 7, 2], [5, 8, 2, 7, 4, 6]]}[kind]};
+  go('result');
+}
+
+$('lang').append(...Object.keys(NAMES).filter(k => L[k]).map(k => el('option', {value: k, lang: k}, NAMES[k]))); $('lang').value = lang;
+$('lang').onchange = e => { lang = e.target.value; store.set(KEY + '-lang', lang); render(); };
+$('home').onclick = () => { if (S && S.demo) S = store.get(KEY); go('home'); };
+render();
+}
+</script>
+</body>
+</html>
