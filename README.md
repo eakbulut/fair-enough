@@ -5,7 +5,7 @@
 Split belongings, rent or chores so nobody feels cheated. One HTML file, no account, no tracking, works offline.
 
 - `index.html` is the whole app. Host it anywhere or just open it.
-- `node build.mjs` rebuilds it from `page.html`, `core.js` and `langs/*.json`. `node test.mjs` checks that it is actually fair.
+- `node build.mjs` rebuilds it from `page.html`, `core.js` (the math), `pie.js` (the pie, painted in code), `langs/*.json` and `fonts/`. `node test.mjs` checks that it is actually fair.
 - **Fixing or adding a language:** edit `langs/xx.json` (copy `en.json` to start; for a new one, add its name to `NAMES` in `page.html`), then build and test. An AI wrote the translations and no native speaker has reviewed them yet. Corrections are the most useful thing you can contribute.
 
 What it promises, given each person's own ratings:
@@ -15,4 +15,4 @@ What it promises, given each person's own ratings:
 
 Research behind it: Caragiannis et al., *The Unreasonable Fairness of Maximum Nash Welfare* (2019); Gal, Mash, Procaccia and Zick, *Which Is the Fairest (Rent Division) of Them All?* (2017); and [spliddit.org](http://www.spliddit.org), which did this first.
 
-Public domain. See `LICENSE`.
+Public domain. See `LICENSE`. The typeface is [Alegreya](https://github.com/huertatipografica/Alegreya), under the SIL Open Font License (`fonts/OFL.txt`).
